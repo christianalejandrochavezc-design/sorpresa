@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Isis Mi Amor💖</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    background: linear-gradient(135deg,#ff4d6d,#111);
+    color:white;
+    overflow-x:hidden;
+}
+
+/* PANTALLA INICIAL */
+#inicioPantalla{
+    position:fixed;
+    width:100%;
+    height:100vh;
+    background:black;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    z-index:1000;
+    animation: fadeOut 2s ease 3s forwards;
+}
+
+#inicioPantalla h1{
+    font-size:2em;
+    text-align:center;
+    animation: zoom 8.5s infinite alternate;
+}
+
+@keyframes zoom{
+    from{transform:scale(1);}
+    to{transform:scale(1.2);}
+}
+
+@keyframes fadeOut{
+    to{opacity:0; visibility:hidden;}
+}
+
+/* NAV */
+nav{
+    position:fixed;
+    width:100%;
+    top:0;
+    background: rgba(0,0,0,0.5);
+    backdrop-filter: blur(10px);
+    padding:10px;
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    z-index:999;
+}
+
+nav button{
+    background:#ff4d6d;
+    border:none;
+    padding:12px;
+    margin:5px;
+    color:white;
+    border-radius:20px;
+    font-size:14px;
+    flex:1 1 40%;
+}
+
+/* SECCIONES */
+section{
+    min-height:100vh;
+    padding:100px 15px 20px;
+    display:none;
+    animation: aparecer 1s;
+}
+
+@keyframes aparecer{
+    from{opacity:0; transform:translateY(30px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+.activa{
+    display:block;
+}
+
+/* TEXTOS */
+h1{
+    font-size:20px;
+    text-align:center;
+}
+
+h2{
+    font-size:18px;
+    text-align:center;
+}
+
+p{
+    font-size:16px;
+}
+
+/* CARTA */
+#texto{
+    max-width:600px;
+    margin:auto;
+    line-height:1.5;
+}
+
+/* CARRUSEL */
+.carrusel{
+    width:90%;
+    max-width:350px;
+    height:300px;
+    overflow:hidden;
+    border-radius:20px;
+    margin:auto;
+}
+
+.carrusel img{
+    width:100%;
+    height:100%;
+    object-fit: cover;
+    transition:0.5s;
+}
+
+/* BOTONES */
+.botones{
+    margin-top:10px;
+    text-align:center;
+}
+
+.botones button{
+    padding:12px;
+    margin:5px;
+    border:none;
+    border-radius:20px;
+    background:white;
+    color:#ff4d6d;
+}
+
+/* TARJETAS */
+.tarjeta{
+    background:rgba(255,255,255,0.1);
+    margin:10px;
+    padding:15px;
+    border-radius:20px;
+    backdrop-filter:blur(10px);
+    animation: flotar 3s infinite ease-in-out;
+}
+
+@keyframes flotar{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-10px);}
+}
+
+/* CORAZONES */
+.corazon{
+    position:fixed;
+    color:#ff4d6d;
+    animation: subir 5s linear infinite;
+}
+
+@keyframes subir{
+    from{transform:translateY(100vh);}
+    to{transform:translateY(-10vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div id="inicioPantalla">
+    <h1>💖 HOLAAA MI AMOOOR 💖</h1>
+    <p>Prepárate para esto que vas a ver ahora </p>
+</div>
+
+<nav>
+    <button onclick="mostrar('inicio')">Inicio</button>
+    <button onclick="mostrar('carta')">Cartita</button>
+    <button onclick="mostrar('recuerdos')">Fotos-Recuerdos</button>
+    <button onclick="mostrar('razones')">Razones por las que te amo</button>
+    <button onclick="toggleMusica()"> Dale click antes de ver todo 🦋</button>
+</nav>
+
+<section id="inicio" class="activa">
+    <h1>💖 Mi amorcito te quize hacer otro detallito por que si JSJSJ 💖</h1>
+</section>
+
+<section id="carta">
+    <h2> Cartitaaa</h2>
+    <p id="texto"></p>
+</section>
+
+<section id="recuerdos">
+    <h2> Nosotros</h2>
+
+    <div class="carrusel">
+        <img id="imagen" src="foto1.jpeg">
+    </div>
+
+    <div class="botones">
+        <button onclick="anterior()">⬅</button>
+        <button onclick="siguiente()">➡</button>
+    </div>
+</section>
+
+<section id="razones">
+    <h2>❤️ Razones</h2>
+
+    <div class="tarjeta">Porque me haces feliz</div>
+    <div class="tarjeta">Porque amo tu forma de ser</div>
+    <div class="tarjeta">Porque siempre estás para mi cuando te nececito SIEMPRE</div>
+    <div class="tarjeta">Porque quiero todo contigo</div>
+    <div class="tarjeta">Porque contigo si soy super HAPPY</div>
+    <div class="tarjeta">Porque quiero tener una familia contigo</div>
+    <div class="tarjeta">Porque quiero tener hijitos contigo</div>
+    <div class="tarjeta">Porque ERES TU</div>
+    <div class="tarjeta">Porque contigo el tiempo es como vivir en el cielo</div>
+    <div class="tarjeta">Porque nos vamos a casar osiosiosiosi</div>
+    <div class="tarjeta">Porque eres tu misma</div>
+    <div class="tarjeta">Porque me has demostrado lo mucho que me amas</div>
+    <div class="tarjeta">Porque contigo si se que es amar profundamente a alguien</div>
+    <div class="tarjeta">Porque tu hermosura QUE RIKOOOOO</div>
+    <div class="tarjeta">Porque estas bien likotaaaaaa jsjsjss</div>
+    <div class="tarjeta">Porque eres muy linda conmigo</div>
+    <div class="tarjeta">Porque eres demasiado buena en todo lo que haces</div>
+    <div class="tarjeta">Porque simplemente eres tuuuuuu</div>
+</section>
+
+<audio id="musica" loop>
+    <source src="butterflies.mpeg">
+</audio>
+
+<script>
+// SECCIONES
+function mostrar(id){
+    document.querySelectorAll("section").forEach(s=>s.classList.remove("activa"));
+    document.getElementById(id).classList.add("activa");
+}
+
+// CARTA
+let mensaje = "Desde que llegaste a mi vida todo cambió mi amocito me hiciste pensar diferente, contigo ahora todos los dias despierto para ver si hay mensajitos tuyos y en efecto si los hay y no sabes como me encanta esoo me fascina, y hay amorcito yo espero que algun dia esto no solo sea un amor de adolecentes sino que sea un amor para siempre que de muchos frutos y todo, ahorita que estas leyendo esto as de estar con el corazon al 1000 pero es pq te lo estoy bombardenado de amoor y asi lo hare millones de veces chiquita linda, te amoo mucho MUCAK MUACK disfruta el HTML JSJSJS <3";
+let i=0;
+
+function escribir(){
+    if(i < mensaje.length){
+        document.getElementById("texto").innerHTML += mensaje.charAt(i);
+        i++;
+        setTimeout(escribir,40);
+    }
+}
+setTimeout(escribir,3000);
+
+// CARRUSEL
+let imgs = ["foto1.jpeg","foto2.jpeg","foto3.jpeg","foto4.jpeg","foto5.jpeg"];
+let index = 0;
+let img = document.getElementById("imagen");
+
+function mostrarImagen(){
+    img.style.opacity = 0;
+    setTimeout(()=>{
+        img.src = imgs[index];
+        img.style.opacity = 1;
+    },300);
+}
+
+function siguiente(){
+    index = (index + 1) % imgs.length;
+    mostrarImagen();
+}
+
+function anterior(){
+    index = (index - 1 + imgs.length) % imgs.length;
+    mostrarImagen();
+}
+
+// MUSICA
+let musica = document.getElementById("musica");
+let reproduciendo = false;
+
+function toggleMusica(){
+    if(!reproduciendo){
+        musica.play();
+        reproduciendo = true;
+    } else {
+        musica.pause();
+        reproduciendo = false;
+    }
+}
+
+// CORAZONES
+function crearCorazon(){
+    let c=document.createElement("div");
+    c.className="corazon";
+    c.innerHTML="💖";
+    c.style.left=Math.random()*100+"vw";
+    c.style.fontSize=Math.random()*20+10+"px";
+    document.body.appendChild(c);
+    setTimeout(()=>{c.remove()},5000);
+}
+
+setInterval(crearCorazon,500);
+</script>
+
+</body>
+</html>
